@@ -576,8 +576,118 @@ document.addEventListener('keydown', function(e) {
 
 
 // -----------------------------------------------
+//  PART 4: FANTASY SCOUT — The Minute Man
+//
+//  Pipeline data: players worth monitoring before
+//  they become relevant. Rendered as cards in the
+//  Pipeline tab of the Scout section.
+// -----------------------------------------------
+
+const PIPELINE = [
+  {
+    name: 'Brandon Smith',
+    team: 'South Sydney Rabbitohs · HOK/MID',
+    price: '$300k',
+    trigger: 'Team list confirmed',
+    alert: 'watch',
+    note: 'Elite hooker priced off a quiet 2025 at the Roosters where minutes were restricted. Joins Souths in a clear starting role. At his best he\'s a 60–70 pt hooker. $300k for that ceiling is one of the most compelling bets in the competition.'
+  },
+  {
+    name: 'Jack Cole',
+    team: 'Penrith Panthers · HLF',
+    price: '$300k',
+    trigger: 'Cleary injury news',
+    alert: 'monitor',
+    note: 'Primary backup halfback at the reigning semi-finalists. Priced at $300k. Nathan Cleary has a history of managing niggles — one Cleary soreness and Cole is a top-10 scorer for that round. Have him ready, not in your team.'
+  },
+  {
+    name: 'Harrison Graham',
+    team: 'Newcastle Knights · HOK',
+    price: '$300k',
+    trigger: 'Crossland minutes watch',
+    alert: 'monitor',
+    note: 'Moved from the Dolphins to Newcastle. Phoenix Crossland is the incumbent at $498k but has a modest scoring floor. Graham is priced as the backup — if Crossland misses any time, his 80-minute workrate makes him a strong scorer per minute.'
+  },
+  {
+    name: 'Zac Laybutt',
+    team: 'North Queensland Cowboys · CTR',
+    price: '$373k',
+    trigger: 'Wins Round 1 starting spot',
+    alert: 'watch',
+    note: 'Young centre competing for a starting role. Cowboys have no bye until Round 15 — a player who locks down the centre job early gets a long uninterrupted run to build price. Pure team-list dependent. If he starts Round 1, he\'s a genuine buy.'
+  },
+  {
+    name: 'Tyran Wishart',
+    team: 'Melbourne Storm · HLF',
+    price: '$398k',
+    trigger: 'Hughes absence or role change',
+    alert: 'monitor',
+    note: 'In a Storm system that generates stats for halves. Per-minute numbers are consistently better than his price suggests, but Jahrome Hughes absorbs the dominant scoring role. Wishart becomes genuinely relevant the moment Hughes misses extended time.'
+  },
+  {
+    name: 'Dion Teaupa',
+    team: 'Gold Coast Titans · HLF',
+    price: '$322k',
+    trigger: 'Confirmed starting spot',
+    alert: 'watch',
+    note: 'Listed as halfback at $322k in a Titans system with Alexander Brimson and Lachlan Ilias also competing. High reserve grade PPM when given the ball. Pure wait-and-see — but if the starting role clarifies in his favour, this price is very low for a playmaking halfback.'
+  }
+];
+
+function renderPipeline() {
+  const grid = document.getElementById('pipeline-grid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  PIPELINE.forEach(function(player, i) {
+    const card = document.createElement('div');
+    card.className = 'pipeline-card';
+
+    card.innerHTML = `
+      <div class="pipeline-rank">${i + 1}</div>
+      <div class="pipeline-info">
+        <div class="pipeline-name">${player.name}</div>
+        <div class="pipeline-team">${player.team}</div>
+        <div class="pipeline-note">${player.note}</div>
+      </div>
+      <div class="pipeline-right">
+        <div class="pipeline-price">${player.price}</div>
+        <div class="pipeline-trigger">Watch for: ${player.trigger}</div>
+        <div>
+          <span class="pipeline-alert alert-${player.alert}">
+            ${player.alert === 'watch' ? 'Active watch' : 'Monitor'}
+          </span>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+// Switch between Scout tabs (Cheapie / Undervalued / Pipeline)
+function showScoutTab(tab, btn) {
+  // Hide all content panels
+  document.querySelectorAll('.scout-content').forEach(function(el) {
+    el.classList.add('hidden');
+  });
+
+  // Deactivate all tabs
+  document.querySelectorAll('.scout-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+
+  // Show selected panel and activate tab
+  document.getElementById('scout-' + tab).classList.remove('hidden');
+  btn.classList.add('active');
+}
+
+
+// -----------------------------------------------
 //  STARTUP — runs when the page finishes loading
 // -----------------------------------------------
 renderTeams();   // Draw all 17 team cards immediately (no API needed)
 initScores();    // Auto-detect current NRL round and load scores
 startGame();     // Start the player guessing game
+renderPipeline(); // Populate the fantasy scout pipeline

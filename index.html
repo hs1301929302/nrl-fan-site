@@ -22,6 +22,7 @@
         <a href="#teams">Teams</a>
         <a href="#scores">Scores</a>
         <a href="#game">Game</a>
+        <a href="#scout" class="nav-scout">Scout</a>
       </nav>
     </div>
   </header>
@@ -30,7 +31,7 @@
   <div class="hero">
     <div class="hero-inner">
       <h1>Your NRL<br /><span class="hero-accent">Home Ground</span></h1>
-      <p>All 17 clubs · Live results · Player guessing game</p>
+      <p>All 17 clubs · Live results · Player guessing game · Fantasy intel</p>
     </div>
     <div class="hero-glow"></div>
   </div>
@@ -188,6 +189,186 @@
         </button>
 
       </div>
+    </section>
+
+    <!-- ===== SCOUT SECTION ===== -->
+    <section id="scout">
+      <div class="section-header">
+        <div>
+          <h2>Fantasy Scout</h2>
+          <p class="section-desc">The Minute Man · NRL Fantasy intel — PPM, minutes projection, pipeline picks</p>
+        </div>
+        <div class="scout-issue-badge">Issue #1 · 2026 Season</div>
+      </div>
+
+      <!-- Framework explainer -->
+      <div class="scout-framework">
+        <div class="framework-item">
+          <span class="framework-label">PPM</span>
+          <span class="framework-desc">Fantasy points ÷ minutes played. Cuts through bench cameos and garbage time.</span>
+        </div>
+        <div class="framework-item">
+          <span class="framework-label">Projected Score</span>
+          <span class="framework-desc">PPM × projected minutes per game. The number we're trying to get right before everyone else does.</span>
+        </div>
+        <div class="framework-item">
+          <span class="framework-label">Two Plays</span>
+          <span class="framework-desc">Cheapie = sub-$400k, price rise is the reward. Undervalued = market has the story wrong, points differential is the reward.</span>
+        </div>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="scout-tabs">
+        <button class="scout-tab active" onclick="showScoutTab('cheapie', this)">Cheapie Deep Dive</button>
+        <button class="scout-tab" onclick="showScoutTab('undervalued', this)">Undervalued Pick</button>
+        <button class="scout-tab" onclick="showScoutTab('pipeline', this)">Pipeline</button>
+      </div>
+
+      <!-- CHEAPIE TAB -->
+      <div class="scout-content" id="scout-cheapie">
+        <div class="scout-player-header">
+          <div class="scout-player-info">
+            <div class="scout-tag cheapie-tag">Cheapie Deep Dive</div>
+            <h3 class="scout-player-name">Tyrell Sloan</h3>
+            <p class="scout-player-meta">St George Illawarra Dragons · WFB</p>
+          </div>
+          <div class="scout-stats-row">
+            <div class="scout-stat">
+              <span class="scout-stat-val">$359k</span>
+              <span class="scout-stat-lbl">2026 Price</span>
+            </div>
+            <div class="scout-stat">
+              <span class="scout-stat-val">~42</span>
+              <span class="scout-stat-lbl">Implied Avg</span>
+            </div>
+            <div class="scout-stat">
+              <span class="scout-stat-val">~61</span>
+              <span class="scout-stat-lbl">Proj. Score</span>
+            </div>
+            <div class="scout-stat highlight">
+              <span class="scout-stat-val">+$100k</span>
+              <span class="scout-stat-lbl">Price Rise Est.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scout-body">
+          <p>The pricing on Sloan going into 2026 is one of the stranger ones in the competition. He scored 17 tries in 20 games last season — in a Dragons team that finished 15th with one of the worst attacking records in the competition. The NRL Fantasy algorithm has priced him at $359k, implying an average somewhere in the low-to-mid 40s. For a player who averaged 115 run metres per game and led his team in tries.</p>
+
+          <p>The explanation is the role. In 2025, Sloan was shifted off fullback to the wing when Clint Gutherson arrived. Wing is a position that lives and dies on tries — some weeks you score two and bank 100+ points, most weeks the ball doesn't come your way and you rack up 35. The unpredictability drags the average down. But in 2026 that same wing role now sits in a structurally different backline.</p>
+
+          <div class="scout-case-grid">
+            <div class="scout-case for">
+              <span class="scout-case-label">The case for</span>
+              <ul>
+                <li>Priced on a suppressed 2025 winger output, not his true scoring rate when he gets the ball</li>
+                <li>Damien Cook joins at hooker — generates quick play-the-balls and cut-out passes that feed outside backs directly</li>
+                <li>Valentine Holmes moving to centre means more attacking threats around him</li>
+                <li>At $359k, a 10-point improvement on implied average generates $100k+ price rise before Round 8</li>
+              </ul>
+            </div>
+            <div class="scout-case risk">
+              <span class="scout-case-label">The risk</span>
+              <ul>
+                <li>Gutherson at fullback keeps Sloan on the wing — ball involvement stays position-dependent</li>
+                <li>Dragons were 15th last year. Culture change takes time even with good recruitment</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="scout-projection">
+            <span class="scout-proj-label">Projected Score Calculation</span>
+            <div class="scout-proj-math">
+              <span>0.68 PPM (2025 winger rate)</span>
+              <span class="proj-arrow">→</span>
+              <span>0.78 PPM (adjusted for Cook effect)</span>
+              <span class="proj-arrow">×</span>
+              <span>78 projected mins</span>
+              <span class="proj-arrow">=</span>
+              <span class="proj-result">~61 pts/game</span>
+            </div>
+            <p class="scout-proj-note">Priced to average 42. That gap is where the money is. Buy and hold to Round 10.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNDERVALUED TAB -->
+      <div class="scout-content hidden" id="scout-undervalued">
+        <div class="scout-player-header">
+          <div class="scout-player-info">
+            <div class="scout-tag undervalued-tag">Undervalued Pick</div>
+            <h3 class="scout-player-name">Blaize Talagi</h3>
+            <p class="scout-player-meta">Penrith Panthers · HLF</p>
+          </div>
+          <div class="scout-stats-row">
+            <div class="scout-stat">
+              <span class="scout-stat-val">$435k</span>
+              <span class="scout-stat-lbl">2026 Price</span>
+            </div>
+            <div class="scout-stat">
+              <span class="scout-stat-val">~48</span>
+              <span class="scout-stat-lbl">Implied Avg</span>
+            </div>
+            <div class="scout-stat">
+              <span class="scout-stat-val">~64</span>
+              <span class="scout-stat-lbl">Proj. Score</span>
+            </div>
+            <div class="scout-stat highlight">
+              <span class="scout-stat-val">15+ pts</span>
+              <span class="scout-stat-lbl">Undervaluation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scout-body">
+          <p>The narrative going into 2025 on Talagi was cautious. He was the kid replacing Jarome Luai — an impossible job — and had only averaged 26.5 NRL Fantasy points in limited Eels games the year before. At Penrith he'd partner Nathan Cleary, which sounds great until you realise Cleary dominates possession and his halves partners historically score less than expected.</p>
+
+          <p>What happened instead: 22 appearances, 6 tries, four try assists in a single game against the Cowboys, and the golden point winner against the Titans in Round 22. By the finals he was described by his own captain as "a massive part of our side." And he's priced at $435k going into 2026.</p>
+
+          <p>That number reflects a part-season 2024 Eels average plus a 2025 average dragged down by early-season demotion and games where Ivan Cleary was still figuring out how to use him. His true output when established in the side is meaningfully higher than $435k implies.</p>
+
+          <div class="scout-case-grid">
+            <div class="scout-case for">
+              <span class="scout-case-label">Why the market is wrong</span>
+              <ul>
+                <li>Nathan Cleary publicly said the combination is ahead of schedule heading into 2026</li>
+                <li>First full pre-season together — no off-season surgery this time</li>
+                <li>Second-half-of-2025 PPM significantly higher than the full-season average the price is anchored to</li>
+                <li>Penrith will be finals contenders — no rest weeks, maximum exposure</li>
+              </ul>
+            </div>
+            <div class="scout-case risk">
+              <span class="scout-case-label">Counter-argument</span>
+              <ul>
+                <li>Cleary dominates the Panthers halves system — five-eighths have historically been point suppressors relative to their ability</li>
+                <li>Talagi is more direct than Luai — different stat profile, not necessarily more volume</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="scout-projection">
+            <span class="scout-proj-label">Projected Score Calculation</span>
+            <div class="scout-proj-math">
+              <span>0.80 PPM (2nd-half-of-season rate)</span>
+              <span class="proj-arrow">×</span>
+              <span>80 mins (established starter)</span>
+              <span class="proj-arrow">=</span>
+              <span class="proj-result">~64 pts/game</span>
+            </div>
+            <p class="scout-proj-note">Priced to average mid-to-high 40s. 15+ points of undervaluation in a team that plays finals. Not flashy — but one of the most structurally sound picks in the competition.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIPELINE TAB -->
+      <div class="scout-content hidden" id="scout-pipeline">
+        <p class="pipeline-intro">These aren't buys yet. They're names to understand before the rest of the competition does. When team lists drop Thursday before Round 1, you want to already know who these players are — that head start is the difference between base price and paying $50k more two rounds later.</p>
+
+        <div class="pipeline-grid" id="pipeline-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
     </section>
 
   </main>
