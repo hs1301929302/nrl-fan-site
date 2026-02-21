@@ -79,9 +79,17 @@ function renderTeams() {
 //  "competition=111" means NRL Premiership
 //  "round" can be a number (1–27) or finals slug
 //
+//  The NRL API blocks direct browser requests (CORS policy), so we
+//  route all requests through a free CORS proxy (corsproxy.io).
+//
 //  The Refresh button re-fetches the same round.
 //  The Round selector lets you browse any round.
 // -----------------------------------------------
+
+// Helper: wrap any URL in the CORS proxy
+function proxyUrl(targetUrl) {
+  return 'https://corsproxy.io/?url=' + encodeURIComponent(targetUrl);
+}
 
 let currentRound = null; // Tracks which round is loaded
 
@@ -97,10 +105,9 @@ async function loadScores(round) {
   refreshBtn.classList.add('spinning');
 
   try {
-    const url = `https://www.nrl.com/draw/data?competition=111&season=2025&round=${round}`;
-    // Note: browsers block setting User-Agent in fetch headers (security restriction).
-    // The NRL API works fine without it from a browser context.
-    const response = await fetch(url, { mode: 'cors' });
+    const nrlUrl = `https://www.nrl.com/draw/data?competition=111&season=2025&round=${round}`;
+    const url = proxyUrl(nrlUrl);
+    const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -160,9 +167,7 @@ async function loadScores(round) {
     updatedEl.textContent = 'Updated ' + now.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
 
   } catch (error) {
-    // CORS note: the NRL API blocks requests from localhost during local development.
-    // Scores will load correctly once the site is published to GitHub Pages.
-    list.innerHTML = `<p class="status-text">⚠️ Scores unavailable on local preview — they'll load on the live site. <a href="https://www.nrl.com/draw/" target="_blank" style="color:var(--gold)">View on NRL.com →</a></p>`;
+    list.innerHTML = `<p class="status-text">⚠️ Scores temporarily unavailable. <a href="https://www.nrl.com/draw/" target="_blank" style="color:var(--gold)">View on NRL.com →</a></p>`;
     console.error('Scores error:', error);
   } finally {
     // Always stop the spinner
@@ -182,8 +187,8 @@ async function detectCurrentRound() {
     // We try a range of rounds and pick the one marked isCurrentRound
     // Or fall back to the latest round with completed games
     for (let r = 27; r >= 1; r--) {
-      const url = `https://www.nrl.com/draw/data?competition=111&season=2025&round=${r}`;
-      const resp = await fetch(url, { mode: 'cors' });
+      const nrlUrl = `https://www.nrl.com/draw/data?competition=111&season=2025&round=${r}`;
+      const resp = await fetch(proxyUrl(nrlUrl));
       if (!resp.ok) continue;
       const data = await resp.json();
       const fixtures = data.fixtures || [];
