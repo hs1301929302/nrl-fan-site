@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NRL Fan Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏉</span>
+        <span class="logo-text">NRL Fan Hub</span>
+      </div>
+      <nav>
+        <a href="#teams">Teams</a>
+        <a href="#scores">Scores</a>
+        <a href="#game">Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO BANNER ===== -->
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Your NRL<br /><span class="hero-accent">Home Ground</span></h1>
+      <p>All 17 clubs · Live results · Player guessing game</p>
+    </div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <main>
+
+    <!-- ===== TEAMS SECTION ===== -->
+    <section id="teams">
+      <div class="section-header">
+        <div>
+          <h2>All 17 NRL Clubs</h2>
+          <p class="section-desc">Every team in the competition</p>
+        </div>
+      </div>
+      <div id="teams-grid" class="teams-grid">
+        <div class="skeleton-grid">
+          <!-- Skeleton loading placeholders -->
+          <div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCORES SECTION ===== -->
+    <section id="scores">
+      <div class="section-header">
+        <div>
+          <h2>Recent Results</h2>
+          <p class="section-desc">Latest completed NRL matches · <span id="scores-updated"></span></p>
+        </div>
+        <button class="refresh-btn" onclick="refreshScores()" id="refresh-btn" title="Refresh scores">
+          <span class="refresh-icon">↻</span> Refresh
+        </button>
+      </div>
+
+      <!-- Round selector -->
+      <div class="round-selector">
+        <label for="round-select">Round:</label>
+        <select id="round-select" onchange="loadScores(this.value)">
+          <!-- Rounds 1–27 + Finals -->
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+          <option value="3">Round 3</option>
+          <option value="4">Round 4</option>
+          <option value="5">Round 5</option>
+          <option value="6">Round 6</option>
+          <option value="7">Round 7</option>
+          <option value="8">Round 8</option>
+          <option value="9">Round 9</option>
+          <option value="10">Round 10</option>
+          <option value="11">Round 11</option>
+          <option value="12">Round 12</option>
+          <option value="13">Round 13</option>
+          <option value="14">Round 14</option>
+          <option value="15">Round 15</option>
+          <option value="16">Round 16</option>
+          <option value="17">Round 17</option>
+          <option value="18">Round 18</option>
+          <option value="19">Round 19</option>
+          <option value="20">Round 20</option>
+          <option value="21">Round 21</option>
+          <option value="22">Round 22</option>
+          <option value="23">Round 23</option>
+          <option value="24">Round 24</option>
+          <option value="25">Round 25</option>
+          <option value="26">Round 26</option>
+          <option value="27">Round 27</option>
+          <option value="finals-week-1">Finals Week 1</option>
+          <option value="finals-week-2">Finals Week 2</option>
+          <option value="semi-finals">Semi Finals</option>
+          <option value="preliminary-finals">Preliminary Finals</option>
+          <option value="grand-final">Grand Final</option>
+        </select>
+      </div>
+
+      <div id="scores-list" class="scores-list">
+        <p class="status-text">Loading scores...</p>
+      </div>
+    </section>
+
+    <!-- ===== PLAYER GUESSING GAME ===== -->
+    <section id="game">
+      <div class="section-header">
+        <div>
+          <h2>🎮 Who Am I?</h2>
+          <p class="section-desc">Guess the NRL player from the clues</p>
+        </div>
+        <div class="score-tracker">
+          <div class="score-pill">
+            <span class="score-num" id="score-correct">0</span>
+            <span class="score-label">Correct</span>
+          </div>
+          <div class="score-divider">/</div>
+          <div class="score-pill">
+            <span class="score-num" id="score-total">0</span>
+            <span class="score-label">Played</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card" id="game-card">
+
+        <!-- Player photo (blurred until revealed) -->
+        <div class="player-photo-wrap" id="photo-wrap">
+          <img id="player-photo" src="" alt="Mystery Player" class="player-photo blurred" />
+          <div class="photo-overlay" id="photo-overlay">?</div>
+        </div>
+
+        <!-- Clue grid -->
+        <div class="clues-grid">
+          <div class="clue-box">
+            <span class="clue-label">Position</span>
+            <span class="clue-value" id="clue-position">—</span>
+          </div>
+          <div class="clue-box">
+            <span class="clue-label">NRL Debut</span>
+            <span class="clue-value" id="clue-debut">—</span>
+          </div>
+          <div class="clue-box">
+            <span class="clue-label">Career Tries</span>
+            <span class="clue-value" id="clue-tries">—</span>
+          </div>
+          <div class="clue-box">
+            <span class="clue-label">Rep Football</span>
+            <span class="clue-value" id="clue-rep">—</span>
+          </div>
+          <div class="clue-box">
+            <span class="clue-label">Premierships</span>
+            <span class="clue-value" id="clue-premierships">—</span>
+          </div>
+          <div class="clue-box hidden-clue" id="clue-club-box">
+            <span class="clue-label">Club</span>
+            <span class="clue-value" id="clue-team">???</span>
+          </div>
+        </div>
+
+        <!-- Guess input -->
+        <div class="guess-area">
+          <input
+            type="text"
+            id="guess-input"
+            placeholder="Type player name…"
+            autocomplete="off"
+          />
+          <button id="guess-btn" onclick="submitGuess()">Guess!</button>
+        </div>
+
+        <!-- Feedback -->
+        <div id="feedback" class="feedback hidden"></div>
+
+        <!-- Next player button -->
+        <button id="next-btn" class="next-btn hidden" onclick="nextPlayer()">
+          Next Player →
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>NRL Fan Hub · Match data from <a href="https://www.nrl.com" target="_blank">NRL.com</a> · Logos via Wikimedia Commons</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
